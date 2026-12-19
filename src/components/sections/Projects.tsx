@@ -13,6 +13,12 @@ function Links({ project }: { project: Project }) {
     <div className="row project-links">
       {project.githubUrl && <a href={project.githubUrl} target="_blank" rel="noreferrer" aria-label={`${project.title} on GitHub`}><FaGithub size={18}/> Code</a>}
       {project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noreferrer" aria-label={`Live demo of ${project.title}`}>Live demo <ArrowUpRight size={16}/></a>}
+      {project.resource && (
+        <a href={project.resource.url} target="_blank" rel="noreferrer"
+          aria-label={`${project.resource.label} for ${project.title}`}>
+          {project.resource.label} <ArrowUpRight size={16} />
+        </a>
+      )}
     </div>
   );
 }

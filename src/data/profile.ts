@@ -14,5 +14,5 @@ export const profile = {
   },
   resume: "/resume-ai-ml-engineer.pdf",
   about:
-    "I work on machine learning systems in Hyderabad. My projects start with questions about how a model might fail. Can a SQL agent leave out an entire category? Can a document auditor show the exact clause behind a finding? I build the checks, APIs, and interfaces that make those answers visible.",
+    "I work on machine learning systems in Hyderabad. My projects start with questions about how a model might fail. When someone asks which region performed best, should the analyst compare sales or order counts? Can a document auditor show the exact clause behind a finding? I build the checks, APIs, and interfaces that make those answers visible.",
 };

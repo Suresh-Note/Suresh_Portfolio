@@ -5,28 +5,33 @@ export type Project = {
   tech: string[];
   githubUrl: string | null;
   liveUrl: string | null;
-  icon: "workflow" | "shield-check" | "pill" | "warehouse";
+  resource?: { label: string; url: string };
+  icon: "spreadsheet" | "shield-check" | "pill" | "warehouse";
   category: "AI agents" | "Machine learning" | "Analytics";
   summary: string;
 };
 
 export const projects: Project[] = [
   {
-    title: "QueryPilot",
+    title: "TraceQuery",
+    category: "Analytics",
+    icon: "spreadsheet",
+    summary: "Ask questions about a spreadsheet in plain English, inspect the SQL behind each answer, and save the results as a report.",
     description:
-      "A dual-mode LangGraph agent (ReAct + Supervisor orchestration) that converts natural-language questions into validated SQL, charts, and business reports — running entirely on local Ollama with zero data exfiltration.",
+      "TraceQuery turns CSV and Excel files into a local SQLite database. For a question like “Which region had the highest sales in March?”, it shows the numbers, the query that produced them, and a chart when useful.",
     highlights: [
-      "Built 17 agent modules including hallucination detection, self-evaluation, and agentic RAG over ChromaDB with 6 autonomous tools for SQL execution, ML routing, and chart generation.",
-      "Authored 200 backend tests across 30 files; implemented ground-truth regression guards after identifying two SQL-generation edge cases (tautological WHERE clauses, silent category omission).",
-      "Implemented ML pipeline router auto-selecting between Linear Regression (forecasting) and Isolation Forest (anomaly detection), with upload-time data quality audits and per-column statistical profiling.",
-      "Deployed via Docker multi-stage build (Node 20 + Python 3.11) with JWT auth, bcrypt password hashing, sliding-window rate limiting, and SQL injection prevention via table allowlist.",
+      "Built an import preview for up to 250,000 rows. Users can remove duplicates, fill missing cells, and export the cleaned data.",
+      "Simple questions run locally. With permission, Groq can use the question, schema, and approved notes to suggest SQL. The spreadsheet rows stay on the user’s computer.",
+      "Runs read-only SQL on the selected dataset and saves answers as reports that users can reopen or download as HTML.",
+      "Built a sales benchmark with ten questions that have known answers and two ambiguous questions to test when the analyst should ask for clarification.",
     ],
-    tech: ["Python", "LangGraph", "RAG", "ChromaDB", "scikit-learn", "FastAPI", "React", "Docker"],
-    githubUrl: "https://github.com/Suresh-Note/QueryPilot",
-    liveUrl: "https://datapilot-ufx2.onrender.com",
-    icon: "workflow",
-    category: "AI agents",
-    summary: "Ask a question in plain English and get validated SQL, charts, and reports from a local AI agent.",
+    tech: ["Python", "FastAPI", "SQLite", "React", "Groq"],
+    githubUrl: "https://github.com/Suresh-Note/tracequery",
+    resource: {
+      label: "Workflow",
+      url: "https://github.com/Suresh-Note/tracequery/blob/main/docs/workflow.svg",
+    },
+    liveUrl: null,
   },
   {
     title: "GroundedRAG",

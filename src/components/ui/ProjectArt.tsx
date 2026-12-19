@@ -1,8 +1,8 @@
-import { ChartNoAxesCombined, Database, FileCheck2, FileText, MessagesSquare, Pill, ShieldCheck, Terminal, Warehouse } from "lucide-react";
+import { ChartColumn, ChartNoAxesCombined, Database, FileCheck2, FileText, Pill, Sheet, ShieldCheck, Warehouse } from "lucide-react";
 import type { Project } from "@/data/projects";
 
 const illustrations = {
-  workflow: [MessagesSquare, Database, Terminal],
+  spreadsheet: [Sheet, Database, ChartColumn],
   "shield-check": [FileText, ShieldCheck, FileCheck2],
   pill: [Pill, ChartNoAxesCombined, Database],
   warehouse: [Warehouse, ChartNoAxesCombined, Warehouse],
