@@ -6,7 +6,7 @@ export type Project = {
   githubUrl: string | null;
   liveUrl: string | null;
   resource?: { label: string; url: string };
-  icon: "spreadsheet" | "instagram" | "shield-check" | "pill" | "warehouse";
+  icon: "spreadsheet" | "instagram" | "translation" | "shield-check" | "pill" | "warehouse";
   category: "Automation" | "AI agents" | "Machine learning" | "Analytics";
   summary: string;
 };
@@ -51,6 +51,27 @@ export const projects: Project[] = [
     resource: {
       label: "Sample post",
       url: "https://github.com/Suresh-Note/AI-Instagram-Product-Automation/blob/main/Instagram-preview.jpg",
+    },
+    liveUrl: null,
+  },
+  {
+    title: "Automated Bulk Image Translation Engine",
+    category: "Automation",
+    icon: "translation",
+    summary: "Translates text in batches of up to 100 images, shows each result beside its original, and exports approved PNGs as a ZIP.",
+    description:
+      "This workspace lets reviewers process a folder of images in one batch. They can compare layouts, reject a translation with a note, or resume an interrupted upload without repeating completed work.",
+    highlights: [
+      "Built a Next.js workspace for JPG, PNG, and WebP files with language presets, automatic source language detection, and a review inbox.",
+      "FastAPI queues each batch. Playwright submits images to Google Translate and checks downloaded files against the translated previews.",
+      "Stores batch progress in SQLite and compares file contents against upload history to identify missing images when resuming a folder.",
+      "Added synchronized zoom and scrolling, keyboard shortcuts for approvals, and CSV reports that include rejection notes.",
+    ],
+    tech: ["Python", "FastAPI", "Playwright", "Next.js", "SQLite", "n8n"],
+    githubUrl: "https://github.com/Suresh-Note/automated-bulk-image-translation-engine",
+    resource: {
+      label: "Batch walkthrough",
+      url: "https://github.com/Suresh-Note/automated-bulk-image-translation-engine#run-a-batch",
     },
     liveUrl: null,
   },
