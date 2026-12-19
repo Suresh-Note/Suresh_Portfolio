@@ -1,7 +1,7 @@
 import {
-  CalendarCheck, Camera, ChartColumn, ChartNoAxesCombined, Database,
+  CalendarCheck, Camera, ChartColumn, ChartNoAxesCombined, Database, Droplets,
   FileCheck2, FileText, ImageDown, Images, Languages, Pill, Sheet,
-  ShieldCheck, ShoppingBag, Warehouse,
+  ShieldCheck, ShoppingBag, ShoppingCart, Smartphone,
 } from "lucide-react";
 import type { Project } from "@/data/projects";
 
@@ -11,7 +11,7 @@ const illustrations = {
   translation: [Images, Languages, ImageDown],
   "shield-check": [FileText, ShieldCheck, FileCheck2],
   pill: [Pill, ChartNoAxesCombined, Database],
-  warehouse: [Warehouse, ChartNoAxesCombined, Warehouse],
+  store: [Droplets, ShoppingCart, Smartphone],
 };
 
 export function ProjectArt({ icon }: { icon: Project["icon"] }) {

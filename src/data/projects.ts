@@ -6,8 +6,8 @@ export type Project = {
   githubUrl: string | null;
   liveUrl: string | null;
   resource?: { label: string; url: string };
-  icon: "spreadsheet" | "instagram" | "translation" | "shield-check" | "pill" | "warehouse";
-  category: "Automation" | "AI agents" | "Machine learning" | "Analytics";
+  icon: "spreadsheet" | "instagram" | "translation" | "shield-check" | "pill" | "store";
+  category: "Automation" | "AI agents" | "Machine learning" | "Analytics" | "Mobile";
   summary: string;
 };
 
@@ -30,48 +30,6 @@ export const projects: Project[] = [
     resource: {
       label: "Workflow",
       url: "https://github.com/Suresh-Note/tracequery/blob/main/docs/workflow.svg",
-    },
-    liveUrl: null,
-  },
-  {
-    title: "AI Instagram Product Automation",
-    category: "Automation",
-    icon: "instagram",
-    summary: "Turns a Google Sheets catalog into daily Instagram posts with a generated product image, caption, and hashtags.",
-    description:
-      "AquaCart is an n8n workflow that selects one product each day, prepares the image and copy, and checks that Instagram has finished processing the post before publishing it.",
-    highlights: [
-      "Rotates through enabled products in Google Sheets, starting after the last successful post.",
-      "Generates product images with FLUX.1 Schnell on Cloudflare Workers AI and writes captions with three distinct hashtags through Groq.",
-      "Hosts the JPEG on Cloudinary, checks the Instagram publishing quota, and records the media ID and date to prevent duplicate scheduled posts.",
-      "Provides an offline preview with sample data so reviewers can inspect the output without connecting a live Instagram account.",
-    ],
-    tech: ["n8n", "FLUX.1 Schnell", "Groq", "Google Sheets", "Cloudinary", "Python", "Instagram API"],
-    githubUrl: "https://github.com/Suresh-Note/AI-Instagram-Product-Automation",
-    resource: {
-      label: "Sample post",
-      url: "https://github.com/Suresh-Note/AI-Instagram-Product-Automation/blob/main/Instagram-preview.jpg",
-    },
-    liveUrl: null,
-  },
-  {
-    title: "Automated Bulk Image Translation Engine",
-    category: "Automation",
-    icon: "translation",
-    summary: "Translates text in batches of up to 100 images, shows each result beside its original, and exports approved PNGs as a ZIP.",
-    description:
-      "This workspace lets reviewers process a folder of images in one batch. They can compare layouts, reject a translation with a note, or resume an interrupted upload without repeating completed work.",
-    highlights: [
-      "Built a Next.js workspace for JPG, PNG, and WebP files with language presets, automatic source language detection, and a review inbox.",
-      "FastAPI queues each batch. Playwright submits images to Google Translate and checks downloaded files against the translated previews.",
-      "Stores batch progress in SQLite and compares file contents against upload history to identify missing images when resuming a folder.",
-      "Added synchronized zoom and scrolling, keyboard shortcuts for approvals, and CSV reports that include rejection notes.",
-    ],
-    tech: ["Python", "FastAPI", "Playwright", "Next.js", "SQLite", "n8n"],
-    githubUrl: "https://github.com/Suresh-Note/automated-bulk-image-translation-engine",
-    resource: {
-      label: "Batch walkthrough",
-      url: "https://github.com/Suresh-Note/automated-bulk-image-translation-engine#run-a-batch",
     },
     liveUrl: null,
   },
@@ -110,20 +68,66 @@ export const projects: Project[] = [
     summary: "Forecasts demand for 33 medicines and shows when stock is likely to run out, up to a year ahead.",
   },
   {
-    title: "Flipkart Warehouse Analytics",
+    title: "Automated Bulk Image Translation Engine",
+    category: "Automation",
+    icon: "translation",
+    summary: "Translates text in batches of up to 100 images, shows each result beside its original, and exports approved PNGs as a ZIP.",
     description:
-      "A star-schema Power BI dashboard tracking revenue, profit margin, and order status across three fulfillment centers with INR 9.24 billion in revenue.",
+      "This workspace lets reviewers process a folder of images in one batch. They can compare layouts, reject a translation with a note, or resume an interrupted upload without repeating completed work.",
     highlights: [
-      "Built a star-schema data model (6 tables, 180K+ rows) analyzing 50K orders across 3 warehouses over 3 years, with 7 interactive visuals and 5 drill-down slicers.",
-      "Identified INR 1.66B cancellation revenue leak (17.89% cancel rate) representing over 80% of total profit — surfaced as the highest-ROI operational lever with a concrete next-step recommendation.",
-      "Discovered capacity utilization imbalance: Chennai handled equal order volume as Bangalore despite 20% lower capacity (8K vs 10K), revealing non-capacity-aware order routing.",
-      "Engineered DAX measures (Cancellation Loss, Adjusted Revenue, Cancel Rate) and audited an undocumented measure that skewed a key revenue-by-location visual, correcting it.",
+      "Built a Next.js workspace for JPG, PNG, and WebP files with language presets, automatic source language detection, and a review inbox.",
+      "FastAPI queues each batch. Playwright submits images to Google Translate and checks downloaded files against the translated previews.",
+      "Stores batch progress in SQLite and compares file contents against upload history to identify missing images when resuming a folder.",
+      "Added synchronized zoom and scrolling, keyboard shortcuts for approvals, and CSV reports that include rejection notes.",
     ],
-    tech: ["Power BI", "DAX", "Power Query", "Python (Pandas)", "Excel"],
-    githubUrl: "https://github.com/Suresh-Note/Flipkart_Warehouse_Operations",
+    tech: ["Python", "FastAPI", "Playwright", "Next.js", "SQLite", "n8n"],
+    githubUrl: "https://github.com/Suresh-Note/automated-bulk-image-translation-engine",
+    resource: {
+      label: "Batch walkthrough",
+      url: "https://github.com/Suresh-Note/automated-bulk-image-translation-engine#run-a-batch",
+    },
     liveUrl: null,
-    icon: "warehouse",
-    category: "Analytics",
-    summary: "A Power BI analysis of 50,000 orders that traced ₹1.66 billion in lost revenue to cancellations.",
+  },
+  {
+    title: "AquaStore",
+    category: "Mobile",
+    icon: "store",
+    summary: "An Android storefront where customers shop for water purifiers, book service visits, and track orders. Approved dealers can buy in bulk at wholesale prices.",
+    description:
+      "AquaStore pairs an Android shopping app with a Next.js dashboard for managing orders. Customers and dealers share a catalog, with prices and quantities based on the buyer’s account.",
+    highlights: [
+      "Built an Expo storefront with product search, wishlists, map-based delivery addresses, and cash-on-delivery checkout.",
+      "Used Firebase Authentication and Firestore to share account and order data between the app and dashboard.",
+      "The server checks dealer permissions and calculates order totals before accepting an order.",
+      "Customers can request service visits and check their booking status from the app.",
+    ],
+    tech: ["Expo", "Next.js", "Firebase", "Firestore"],
+    githubUrl: "https://github.com/Suresh-Note/AquaCart",
+    resource: {
+      label: "Android release",
+      url: "https://github.com/Suresh-Note/AquaCart/releases/latest",
+    },
+    liveUrl: null,
+  },
+  {
+    title: "AI Instagram Product Automation",
+    category: "Automation",
+    icon: "instagram",
+    summary: "Turns a Google Sheets catalog into daily Instagram posts with a generated product image, caption, and hashtags.",
+    description:
+      "This n8n workflow selects one product each day, prepares the image and copy, and checks that Instagram has finished processing the post before publishing it.",
+    highlights: [
+      "Rotates through enabled products in Google Sheets, starting after the last successful post.",
+      "Generates product images with FLUX.1 Schnell on Cloudflare Workers AI and writes captions with three distinct hashtags through Groq.",
+      "Hosts the JPEG on Cloudinary, checks the Instagram publishing quota, and records the media ID and date to prevent duplicate scheduled posts.",
+      "Provides an offline preview with sample data so reviewers can inspect the output without connecting a live Instagram account.",
+    ],
+    tech: ["n8n", "FLUX.1 Schnell", "Groq", "Google Sheets", "Cloudinary", "Python", "Instagram API"],
+    githubUrl: "https://github.com/Suresh-Note/AI-Instagram-Product-Automation",
+    resource: {
+      label: "Sample post",
+      url: "https://github.com/Suresh-Note/AI-Instagram-Product-Automation/blob/main/Instagram-preview.jpg",
+    },
+    liveUrl: null,
   },
 ];
