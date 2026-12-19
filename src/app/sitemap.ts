@@ -1,9 +1,10 @@
 import type { MetadataRoute } from "next";
+import { siteUrl } from "@/data/profile";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
-      url: "https://sureshkanchamreddy.vercel.app",
+      url: siteUrl,
       lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 1,

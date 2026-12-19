@@ -1,10 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#3b82f6"/>
-      <stop offset="100%" stop-color="#8b5cf6"/>
-    </linearGradient>
-  </defs>
-  <rect width="32" height="32" rx="8" fill="url(#g)"/>
-  <text x="16" y="22" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="700" font-size="16" fill="#fff">SK</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72">
+  <rect width="72" height="72" rx="16" fill="#080808"/>
+  <g fill="#fff" transform="translate(7 18)">
+    <path d="M8 2H30L25 9H10L8 14H19Q26 14 24 21L22 28Q20 34 13 34H0L2 27H15L17 21H8Q-1 21 1 14L3 7Q4 2 8 2Z"/>
+    <path d="M32 2H40L36 15L49 2H58L41 19L50 34H41L34 22L31 34H23Z"/>
+    <circle cx="56" cy="31" r="3"/>
+  </g>
 </svg>

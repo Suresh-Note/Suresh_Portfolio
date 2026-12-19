@@ -27,7 +27,7 @@ function Toast({ message, onClose }: { message: string; onClose: () => void }) {
       initial={{ opacity: 0, y: 40 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: 40 }}
-      className="fixed bottom-6 left-1/2 z-[200] -translate-x-1/2 inline-flex items-center gap-2 rounded-full bg-emerald-500 px-5 py-2.5 text-sm font-medium text-white shadow-lg shadow-emerald-500/30"
+      className="fixed bottom-6 left-1/2 z-[200] -translate-x-1/2 inline-flex items-center gap-2 rounded-full bg-[var(--fg)] px-5 py-2.5 text-sm font-medium text-[var(--bg)] shadow-lg"
     >
       <CheckCircle2 className="h-4 w-4" />
       {message}
@@ -40,6 +40,10 @@ export function ResumeProvider({ children }: { children: ReactNode }) {
   const [toast, setToast] = useState<string | null>(null);
   const ref = useRef<HTMLInputElement>(null);
 
+  useEffect(() => () => {
+    if (resumeUrl.startsWith("blob:")) URL.revokeObjectURL(resumeUrl);
+  }, [resumeUrl]);
+
   function pickFile() {
     ref.current?.click();
   }
@@ -48,7 +52,7 @@ export function ResumeProvider({ children }: { children: ReactNode }) {
     const file = e.target.files?.[0];
     if (!file) return;
     setResumeUrl(URL.createObjectURL(file));
-    setToast(`Resume updated: ${file.name}`);
+    setToast(`Previewing CV locally: ${file.name}`);
   }
 
   return (
@@ -58,7 +62,7 @@ export function ResumeProvider({ children }: { children: ReactNode }) {
         type="file"
         accept=".pdf"
         onChange={handleChange}
-        className="hidden"
+        hidden
         aria-label="Upload new resume"
       />
       {children}

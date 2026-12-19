@@ -6,12 +6,13 @@ export type Project = {
   githubUrl: string | null;
   liveUrl: string | null;
   icon: "workflow" | "shield-check" | "pill" | "warehouse";
-  gradient: string;
+  category: "AI agents" | "Machine learning" | "Analytics";
+  summary: string;
 };
 
 export const projects: Project[] = [
   {
-    title: "Agentic AI System with NL2SQL (QueryPilot)",
+    title: "QueryPilot",
     description:
       "A dual-mode LangGraph agent (ReAct + Supervisor orchestration) that converts natural-language questions into validated SQL, charts, and business reports — running entirely on local Ollama with zero data exfiltration.",
     highlights: [
@@ -24,10 +25,11 @@ export const projects: Project[] = [
     githubUrl: "https://github.com/Suresh-Note/QueryPilot",
     liveUrl: "https://datapilot-ufx2.onrender.com",
     icon: "workflow",
-    gradient: "from-blue-500 to-purple-600",
+    category: "AI agents",
+    summary: "Ask a question in plain English and get validated SQL, charts, and reports from a local AI agent.",
   },
   {
-    title: "Multi-Agent RAG Compliance Auditor (GroundedRAG)",
+    title: "GroundedRAG",
     description:
       "A 7-node LangGraph cyclic state machine that replaces single-pass RAG with a self-verifying Planner → Retriever → Auditor → Critic pipeline for legal/compliance document review.",
     highlights: [
@@ -40,7 +42,8 @@ export const projects: Project[] = [
     githubUrl: "https://github.com/Suresh-Note/grounded-rag",
     liveUrl: null,
     icon: "shield-check",
-    gradient: "from-purple-500 to-fuchsia-600",
+    category: "AI agents",
+    summary: "A document auditor that checks each finding against the original clause and flags conflicting evidence.",
   },
   {
     title: "PharmaStock Optimizer",
@@ -56,10 +59,11 @@ export const projects: Project[] = [
     githubUrl: "https://github.com/Suresh-Note/pharmastock_optimizer",
     liveUrl: "https://pharma-stockout-forecasting-ln4ycfhwmmjodczjwyddkl.streamlit.app",
     icon: "pill",
-    gradient: "from-blue-500 to-cyan-500",
+    category: "Machine learning",
+    summary: "Forecasts demand for 33 medicines and shows when stock is likely to run out, up to a year ahead.",
   },
   {
-    title: "Flipkart Warehouse Operations Analysis",
+    title: "Flipkart Warehouse Analytics",
     description:
       "A star-schema Power BI dashboard tracking revenue, profit margin, and order status across three fulfillment centers with INR 9.24 billion in revenue.",
     highlights: [
@@ -72,6 +76,7 @@ export const projects: Project[] = [
     githubUrl: "https://github.com/Suresh-Note/Flipkart_Warehouse_Operations",
     liveUrl: null,
     icon: "warehouse",
-    gradient: "from-indigo-500 to-blue-600",
+    category: "Analytics",
+    summary: "A Power BI analysis of 50,000 orders that traced ₹1.66 billion in lost revenue to cancellations.",
   },
 ];
