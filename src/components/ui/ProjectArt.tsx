@@ -1,8 +1,9 @@
-import { ChartColumn, ChartNoAxesCombined, Database, FileCheck2, FileText, Pill, Sheet, ShieldCheck, Warehouse } from "lucide-react";
+import { CalendarCheck, Camera, ShoppingBag, ChartColumn, ChartNoAxesCombined, Database, FileCheck2, FileText, Pill, Sheet, ShieldCheck, Warehouse } from "lucide-react";
 import type { Project } from "@/data/projects";
 
 const illustrations = {
   spreadsheet: [Sheet, Database, ChartColumn],
+  instagram: [ShoppingBag, Camera, CalendarCheck],
   "shield-check": [FileText, ShieldCheck, FileCheck2],
   pill: [Pill, ChartNoAxesCombined, Database],
   warehouse: [Warehouse, ChartNoAxesCombined, Warehouse],

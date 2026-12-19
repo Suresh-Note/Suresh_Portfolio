@@ -6,8 +6,8 @@ export type Project = {
   githubUrl: string | null;
   liveUrl: string | null;
   resource?: { label: string; url: string };
-  icon: "spreadsheet" | "shield-check" | "pill" | "warehouse";
-  category: "AI agents" | "Machine learning" | "Analytics";
+  icon: "spreadsheet" | "instagram" | "shield-check" | "pill" | "warehouse";
+  category: "Automation" | "AI agents" | "Machine learning" | "Analytics";
   summary: string;
 };
 
@@ -30,6 +30,27 @@ export const projects: Project[] = [
     resource: {
       label: "Workflow",
       url: "https://github.com/Suresh-Note/tracequery/blob/main/docs/workflow.svg",
+    },
+    liveUrl: null,
+  },
+  {
+    title: "AI Instagram Product Automation",
+    category: "Automation",
+    icon: "instagram",
+    summary: "Turns a Google Sheets catalog into daily Instagram posts with a generated product image, caption, and hashtags.",
+    description:
+      "AquaCart is an n8n workflow that selects one product each day, prepares the image and copy, and checks that Instagram has finished processing the post before publishing it.",
+    highlights: [
+      "Rotates through enabled products in Google Sheets, starting after the last successful post.",
+      "Generates product images with FLUX.1 Schnell on Cloudflare Workers AI and writes captions with three distinct hashtags through Groq.",
+      "Hosts the JPEG on Cloudinary, checks the Instagram publishing quota, and records the media ID and date to prevent duplicate scheduled posts.",
+      "Provides an offline preview with sample data so reviewers can inspect the output without connecting a live Instagram account.",
+    ],
+    tech: ["n8n", "FLUX.1 Schnell", "Groq", "Google Sheets", "Cloudinary", "Python", "Instagram API"],
+    githubUrl: "https://github.com/Suresh-Note/AI-Instagram-Product-Automation",
+    resource: {
+      label: "Sample post",
+      url: "https://github.com/Suresh-Note/AI-Instagram-Product-Automation/blob/main/Instagram-preview.jpg",
     },
     liveUrl: null,
   },
