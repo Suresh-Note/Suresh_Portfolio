@@ -26,9 +26,9 @@ Run `node --test scripts/publish-resume.test.mjs` to test publishing against tem
 
 ## Review a resume on the homepage
 
-Open **Résumé** beside **View projects**. **Review** opens the published CV. **Upload PDF** selects a PDF up to 25 MB for a private preview. **Download CV** uses the selected file until you discard it or refresh. The footer always links to the public file.
+Open **Resume** beside **View projects**. **Review** opens the published CV. **Upload PDF** selects a PDF up to 25 MB for a private preview. **Download CV** uses the selected file until you discard it or refresh. The footer always links to the public file.
 
-To publish from a browser, expand **Publish this résumé**, save the copy as `resume-ai-ml-engineer.pdf` and upload it to the linked GitHub folder using an account with write access. Commit the replacement to `main`. After deployment, **check the live CV** compares the selected PDF with the public file.
+To publish from a browser, expand **Publish this resume**, save the copy as `resume-ai-ml-engineer.pdf` and upload it to the linked GitHub folder using an account with write access. Commit the replacement to `main`. After deployment, **check the live CV** compares the selected PDF with the public file.
 
 ## Updating the portfolio
 

@@ -114,7 +114,7 @@ export function ResumeActions() {
       <div className={styles.actions} ref={actions}
         onKeyDown={event => { if (expanded && event.key === "Escape") closeMenu(); }}>
         <input ref={input} hidden type="file" accept=".pdf,application/pdf"
-          aria-label="Select résumé PDF" onChange={selectPdf} />
+          aria-label="Select resume PDF" onChange={selectPdf} />
         <button type="button" className="btn" ref={trigger}
           aria-expanded={expanded} aria-controls="resume-options"
           onClick={event => {
@@ -122,7 +122,7 @@ export function ResumeActions() {
             setAbove(window.innerHeight - rect.bottom < 170 && rect.top > 245);
             setExpanded(!expanded);
           }}>
-          <FileText size={17}/> Résumé <ChevronDown size={16}/>
+          <FileText size={17}/> Resume <ChevronDown size={16}/>
         </button>
         <div id="resume-options" className={styles.options} hidden={!expanded} data-above={above}>
           <button type="button" onClick={review} aria-haspopup="dialog">
@@ -151,7 +151,7 @@ export function ResumeActions() {
           <div className={styles.heading}>
             <FileText size={23}/>
             <div>
-              <h2 id="resume-title">{draft ? "Private résumé preview" : "Review résumé"}</h2>
+              <h2 id="resume-title">{draft ? "Private resume preview" : "Review resume"}</h2>
               <p>{draft ? draft.file.name : profile.name}</p>
             </div>
             <button type="button" className="icon" aria-label="Close review" onClick={() => dialog.current?.close()}>
@@ -160,7 +160,7 @@ export function ResumeActions() {
           </div>
           {draft && (
             <details className={styles.publish}>
-              <summary>Publish this résumé <span>Owner only</span></summary>
+              <summary>Publish this resume <span>Owner only</span></summary>
               <p>This preview stays in this tab. To update the public CV, use <strong>Update Resume.cmd</strong> on your PC or follow these steps.</p>
               <ol>
                 <li><a href={draft.url} download={filename}>Save a copy</a> named <strong>{filename}</strong>.</li>
@@ -170,7 +170,7 @@ export function ResumeActions() {
             </details>
           )}
           {message && <p role="status" className={styles.status}>{message}</p>}
-          {open && <iframe key={url} title="Résumé PDF" src={url + "#view=FitH"} />}
+          {open && <iframe key={url} title="Resume PDF" src={url + "#view=FitH"} />}
           <div className={styles.controls}>
             <a href={url} target="_blank" rel="noopener noreferrer">Open PDF <ArrowUpRight size={16}/></a>
             {draft && <button type="button" onClick={discard} disabled={checking}>Discard</button>}
