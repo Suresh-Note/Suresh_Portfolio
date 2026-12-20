@@ -129,7 +129,7 @@ h2 span { color: var(--dim); }
   font-size: clamp(17px, 1.32vw, 20px); line-height: 1.61;
   color: var(--muted); max-width: 27em; margin-top: 17px; animation-delay: .18s; text-wrap: pretty;
 }
-.identity .ctas { gap: 14px; margin-top: 32px; animation-delay: .24s; }
+.identity .ctas { position: relative; z-index: 2; gap: 14px; margin-top: 32px; animation-delay: .24s; flex-wrap: wrap; }
 .identity .social { gap: 22px; color: var(--muted); margin-top: 36px; animation-delay: .30s; }
 .social a { font-size: 21px; padding: 8px; margin: -8px; border-radius: 8px; }
 .social a:hover { color: var(--fg); transform: translateY(-3px); }

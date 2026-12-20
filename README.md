@@ -24,11 +24,17 @@ The script commits only the resume on top of GitHub's latest main branch. Vercel
 
 Run `node --test scripts/publish-resume.test.mjs` to test publishing against temporary local repositories.
 
+## Review a resume on the homepage
+
+Open **Résumé** beside **View projects**. **Review** opens the published CV. **Upload PDF** selects a PDF up to 25 MB for a private preview. **Download CV** uses the selected file until you discard it or refresh. The footer always links to the public file.
+
+To publish from a browser, expand **Publish this résumé**, save the copy as `resume-ai-ml-engineer.pdf` and upload it to the linked GitHub folder using an account with write access. Commit the replacement to `main`. After deployment, **check the live CV** compares the selected PDF with the public file.
+
 ## Updating the portfolio
 
 - Edit the profile, experience, skills, education, publications, interests and certifications in `src/data`.
 - Each entry in `src/data/projects.ts` supplies a summary, case study, category and links. Categories determine the available filters. Missing demo links are hidden.
-- Replace `public/resume-ai-ml-engineer.pdf` to update the downloadable CV. The development footer lets you preview a different PDF for the current session. This does not upload a file.
+- The public CV is stored in `public/resume-ai-ml-engineer.pdf`.
 - The research PDF is in `public/IIPEM_583.pdf`. Update the publication links if you rename it.
 - The form sends messages to the Formspree endpoint in `src/components/sections/Contact.tsx`. The email and phone links use `src/data/profile.ts`.
 

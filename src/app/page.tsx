@@ -7,11 +7,10 @@ import { Projects } from "@/components/sections/Projects";
 import { Experience } from "@/components/sections/Experience";
 import { Publications } from "@/components/sections/Publications";
 import { Contact } from "@/components/sections/Contact";
-import { ResumeProvider } from "@/components/ResumeProvider";
 
 export default function Home() {
   return (
-    <ResumeProvider>
+    <>
       <a className="skip" href="#main">Skip to content</a>
       <Navbar />
       <main id="main">
@@ -24,6 +23,6 @@ export default function Home() {
         <Contact />
       </main>
       <Footer />
-    </ResumeProvider>
+    </>
   );
 }
