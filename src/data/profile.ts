@@ -9,7 +9,7 @@ export const profile = {
   email: "ksrsuresh212@gmail.com",
   phone: "+91-7981614197",
   links: {
-    linkedin: "https://linkedin.com/in/kanchamreddy-suresh",
+    linkedin: "https://www.linkedin.com/in/suresh-kanchamreddy/",
     github: "https://github.com/Suresh-Note",
   },
   resume: "/resume-ai-ml-engineer.pdf",
