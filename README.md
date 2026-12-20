@@ -11,6 +11,19 @@ npm run dev
 
 Open [localhost:3000](http://localhost:3000). To check the code and build the static pages, run `npm run lint` and `npm run build`. Run `npm start` to serve the production build.
 
+## Publish a new resume from Windows
+
+1. Double-click **Update Resume.cmd** in this folder. Keep the console open.
+2. Select **Choose PDF**, pick the new resume, and use **Preview** to review it.
+3. Select **Upload & publish**. Cancel or close the picker to leave the site unchanged.
+4. Wait for confirmation that the [live PDF](https://suresh-portfolio-gilt.vercel.app/resume-ai-ml-engineer.pdf) matches the selected file.
+
+The uploader uses Windows PowerShell, Node.js 22 or newer, and Git with write access to this repository. Git may prompt you to sign in. You can choose any PDF filename. The PDF and its history are public on GitHub. Only publish information you want visitors to see.
+
+The script commits only the resume on top of GitHub's latest main branch. Vercel deploys it automatically. If the local checkout has changes, the script leaves them alone. Sync your branch before pushing other work. Repeating an upload with the same file checks the deployment without creating a duplicate commit.
+
+Run `node --test scripts/publish-resume.test.mjs` to test publishing against temporary local repositories.
+
 ## Updating the portfolio
 
 - Edit the profile, experience, skills, education, publications, interests and certifications in `src/data`.
