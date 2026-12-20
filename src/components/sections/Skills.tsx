@@ -11,8 +11,8 @@ export function Skills() {
             <h3>{group.category}</h3>
             <div className="tags">
               {group.skills.map(skill => {
-                const { Icon } = SKILL_ICON_MAP[skill.icon];
-                return <span key={skill.label}><Icon size={15}/>{skill.label}</span>;
+                const Icon = SKILL_ICON_MAP[skill.icon];
+                return <span key={skill.label}><Icon size={15} aria-hidden="true" />{skill.label}</span>;
               })}
             </div>
           </article>

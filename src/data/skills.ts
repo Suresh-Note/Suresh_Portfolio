@@ -1,48 +1,6 @@
-export type SkillIconKey =
-  | "python"
-  | "pandas"
-  | "numpy"
-  | "sql"
-  | "scikitlearn"
-  | "xgboost"
-  | "regression"
-  | "timeseries"
-  | "featureEng"
-  | "pytorch"
-  | "deepLearning"
-  | "transformers"
-  | "llmApis"
-  | "langchain"
-  | "langgraph"
-  | "promptEng"
-  | "rag"
-  | "agentic"
-  | "nl2sql"
-  | "ragEval"
-  | "qdrant"
-  | "vectorDb"
-  | "huggingface"
-  | "mysql"
-  | "postgresql"
-  | "sqlite"
-  | "eda"
-  | "etl"
-  | "kpi"
-  | "abTesting"
-  | "powerbi"
-  | "excel"
-  | "plotly"
-  | "git"
-  | "github"
-  | "fastapi"
-  | "docker"
-  | "streamlit"
-  | "mlflow"
-  | "cicd"
-  | "pytest"
-  | "aws"
-  | "jupyter";
+import type { SKILL_ICON_MAP } from "@/components/ui/skillIcons";
 
+export type SkillIconKey = keyof typeof SKILL_ICON_MAP;
 export type Skill = { label: string; icon: SkillIconKey };
 
 export type SkillCategory = {
@@ -58,70 +16,113 @@ export const skillCategories: SkillCategory[] = [
       { label: "Pandas", icon: "pandas" },
       { label: "NumPy", icon: "numpy" },
       { label: "Scikit-learn", icon: "scikitlearn" },
-      { label: "XGBoost", icon: "xgboost" },
-      { label: "Regression & Classification", icon: "regression" },
-      { label: "Time-Series Forecasting", icon: "timeseries" },
-      { label: "Feature Engineering", icon: "featureEng" },
+      { label: "XGBoost", icon: "boxes" },
+      { label: "Regression & Classification", icon: "target" },
+      { label: "Time-Series Forecasting", icon: "trendingUp" },
+      { label: "Feature Engineering", icon: "wrench" },
     ],
   },
   {
     category: "Deep Learning & GenAI",
     skills: [
       { label: "PyTorch", icon: "pytorch" },
-      { label: "CNNs / RNNs / LSTM", icon: "deepLearning" },
-      { label: "Transformers", icon: "transformers" },
-      { label: "LLM APIs (Gemini, Groq, OpenAI)", icon: "llmApis" },
+      { label: "CNNs / RNNs / LSTM", icon: "brain" },
+      { label: "Transformers", icon: "cpu" },
+      { label: "LLM APIs (Gemini, Groq, OpenAI)", icon: "googlegemini" },
+      { label: "Prompt Engineering", icon: "wand2" },
+      { label: "Hugging Face", icon: "huggingface" },
+      { label: "Ollama", icon: "ollama" },
+      { label: "FLUX.1 Schnell", icon: "image" },
+      { label: "Cloudflare Workers AI", icon: "cloudflare" },
+    ],
+  },
+  {
+    category: "RAG & AI Agents",
+    skills: [
       { label: "LangChain", icon: "langchain" },
       { label: "LangGraph", icon: "langgraph" },
-      { label: "Prompt Engineering", icon: "promptEng" },
+      { label: "RAG Pipelines", icon: "layers" },
+      { label: "Agentic AI Workflows", icon: "workflow" },
+      { label: "NL2SQL", icon: "terminal" },
+      { label: "Hybrid Search & Reranking", icon: "search" },
+      { label: "LLM Monitoring", icon: "barChart3" },
+      { label: "LLM / RAG Evaluation (RAGAS, LangSmith)", icon: "clipboardCheck" },
     ],
   },
   {
-    category: "RAG & Agentic Systems",
+    category: "Web & Mobile",
     skills: [
-      { label: "RAG Pipelines", icon: "rag" },
-      { label: "Agentic AI Workflows", icon: "agentic" },
-      { label: "NL2SQL", icon: "nl2sql" },
-      { label: "LLM / RAG Evaluation (RAGAS, LangSmith)", icon: "ragEval" },
-      { label: "Qdrant", icon: "qdrant" },
-      { label: "ChromaDB / FAISS", icon: "vectorDb" },
-      { label: "Hugging Face", icon: "huggingface" },
+      { label: "JavaScript", icon: "javascript" },
+      { label: "TypeScript", icon: "typescript" },
+      { label: "React", icon: "react" },
+      { label: "Next.js", icon: "nextdotjs" },
+      { label: "Tailwind CSS", icon: "tailwindcss" },
+      { label: "React Native", icon: "smartphone" },
+      { label: "Expo", icon: "expo" },
+      { label: "Streamlit", icon: "streamlit" },
     ],
   },
   {
-    category: "Databases & Analytics",
+    category: "Backend & APIs",
     skills: [
-      { label: "SQL", icon: "sql" },
+      { label: "FastAPI", icon: "fastapi" },
+      { label: "REST APIs", icon: "globe" },
+      { label: "Pydantic", icon: "pydantic" },
+      { label: "SQLAlchemy", icon: "sqlalchemy" },
+      { label: "Celery", icon: "celery" },
+      { label: "Redis", icon: "redis" },
+      { label: "Firebase Authentication", icon: "firebase" },
+      { label: "Server-Sent Events", icon: "radio" },
+    ],
+  },
+  {
+    category: "Workflow Automation",
+    skills: [
+      { label: "n8n", icon: "n8n" },
+      { label: "Playwright", icon: "panelsTopLeft" },
+      { label: "Google Sheets", icon: "googlesheets" },
+      { label: "Instagram API", icon: "instagram" },
+      { label: "Cloudinary", icon: "cloudinary" },
+      { label: "Batch Processing", icon: "layers" },
+      { label: "Job Scheduling", icon: "calendarClock" },
+    ],
+  },
+  {
+    category: "Databases & Retrieval",
+    skills: [
+      { label: "SQL", icon: "database" },
       { label: "MySQL", icon: "mysql" },
       { label: "PostgreSQL", icon: "postgresql" },
       { label: "SQLite", icon: "sqlite" },
-      { label: "EDA & Data Cleaning", icon: "eda" },
-      { label: "ETL", icon: "etl" },
-      { label: "KPI Analysis", icon: "kpi" },
-      { label: "A/B Testing", icon: "abTesting" },
+      { label: "Firestore", icon: "firebase" },
+      { label: "Qdrant", icon: "qdrant" },
+      { label: "ChromaDB / FAISS", icon: "database" },
     ],
   },
   {
-    category: "BI & Visualization",
+    category: "Analytics & BI",
     skills: [
-      { label: "Power BI (DAX, Power Query)", icon: "powerbi" },
-      { label: "Excel", icon: "excel" },
+      { label: "Power BI (DAX, Power Query)", icon: "barChart3" },
+      { label: "Excel", icon: "sheet" },
       { label: "Plotly", icon: "plotly" },
+      { label: "EDA & Data Cleaning", icon: "filter" },
+      { label: "ETL", icon: "refreshCw" },
+      { label: "KPI Analysis", icon: "target" },
+      { label: "A/B Testing", icon: "flaskConical" },
+      { label: "Jupyter", icon: "jupyter" },
     ],
   },
   {
-    category: "Tools & Deployment",
+    category: "Testing & Deployment",
     skills: [
       { label: "Git", icon: "git" },
       { label: "GitHub", icon: "github" },
-      { label: "FastAPI", icon: "fastapi" },
-      { label: "Docker", icon: "docker" },
-      { label: "Streamlit", icon: "streamlit" },
-      { label: "MLflow", icon: "mlflow" },
-      { label: "CI/CD", icon: "cicd" },
+      { label: "CI/CD (GitHub Actions)", icon: "githubactions" },
       { label: "pytest", icon: "pytest" },
-      { label: "AWS", icon: "aws" },
-      { label: "Jupyter", icon: "jupyter" },
+      { label: "Docker", icon: "docker" },
+      { label: "MLflow", icon: "mlflow" },
+      { label: "AWS", icon: "cloud" },
+      { label: "Vercel", icon: "vercel" },
     ],
   },
 ];
