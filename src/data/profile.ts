@@ -16,3 +16,5 @@ export const profile = {
   about:
     "I work on machine learning systems in Hyderabad. My projects start with questions about how a model might fail. When someone asks which region performed best, should the analyst compare sales or order counts? Can a document auditor show the exact clause behind a finding? I build the checks, APIs, and interfaces that make those answers visible.",
 };
+
+export const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(profile.email)}`;

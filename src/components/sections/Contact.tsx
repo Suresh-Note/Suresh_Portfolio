@@ -3,7 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { Check, Copy, Mail, Phone, Send } from "lucide-react";
 import { FaLinkedin, FaGithub } from "react-icons/fa6";
-import { profile } from "@/data/profile";
+import { gmailComposeUrl, profile } from "@/data/profile";
 
 export function Contact() {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
@@ -44,7 +44,9 @@ export function Contact() {
           <h2>Let’s talk<span>.</span></h2>
           <p className="lead">I’m open to AI/ML engineering and data analyst roles. Have a project or an opportunity in mind?</p>
           <div className="row email">
-            <a href={`mailto:${profile.email}`}><Mail size={19}/>{profile.email}</a>
+            <a href={gmailComposeUrl} target="_blank" rel="noopener noreferrer" title="Compose in Gmail">
+              <Mail size={19}/>{profile.email}
+            </a>
             <button className="icon" aria-label="Copy email" onClick={copyEmail}>
               {copy === "Copied" ? <Check size={16}/> : <Copy size={16}/>}
             </button>

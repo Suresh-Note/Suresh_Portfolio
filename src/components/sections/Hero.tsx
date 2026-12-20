@@ -4,7 +4,7 @@ import { ArrowDown, Download, Mail, MapPin } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa6";
 import { SiPython, SiPytorch, SiLangchain, SiFastapi, SiDocker, SiPostgresql } from "react-icons/si";
 import { useResume } from "@/components/ResumeProvider";
-import { profile } from "@/data/profile";
+import { gmailComposeUrl, profile } from "@/data/profile";
 import { Sculpture } from "@/components/ui/Sculpture";
 
 const stack = [
@@ -32,7 +32,10 @@ export function Hero() {
           <div className="row social">
             <a href={profile.links.github} aria-label="GitHub" target="_blank" rel="noreferrer"><FaGithub /></a>
             <a href={profile.links.linkedin} aria-label="LinkedIn" target="_blank" rel="noreferrer"><FaLinkedin /></a>
-            <a href={`mailto:${profile.email}`} aria-label="Email"><Mail size={22} /></a>
+            <a href={gmailComposeUrl} target="_blank" rel="noopener noreferrer"
+              aria-label={`Email ${profile.email} in Gmail`} title={`Open Gmail to email ${profile.email}`}>
+              <Mail size={22} />
+            </a>
             <span><MapPin size={16} /> Hyderabad, India</span>
           </div>
         </div>

@@ -131,7 +131,7 @@ h2 span { color: var(--dim); }
 }
 .identity .ctas { gap: 14px; margin-top: 32px; animation-delay: .24s; }
 .identity .social { gap: 22px; color: var(--muted); margin-top: 36px; animation-delay: .30s; }
-.social a { font-size: 21px; }
+.social a { font-size: 21px; padding: 8px; margin: -8px; border-radius: 8px; }
 .social a:hover { color: var(--fg); transform: translateY(-3px); }
 .social span { gap: 7px; border-left: 1px solid var(--line); padding-left: 22px; font-size: 14px; }
 .sculpture { position: relative; aspect-ratio: 1.06; animation: appear 1.1s ease-out; }
